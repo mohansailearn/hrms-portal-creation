@@ -23,13 +23,12 @@ services:
       DB_INIT_PASSWORD: ${DB_INIT_PASSWORD:?Set DB_INIT_PASSWORD in .env}
       REDIS_URL: ${REDIS_URL:?Set REDIS_URL in .env}
       SECURE_SSL_REDIRECT: ${SECURE_SSL_REDIRECT:-0}
-      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-}
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-4}
       GUNICORN_LOG_LEVEL: ${GUNICORN_LOG_LEVEL:-info}
     volumes: !override
       - staticfiles:/app/staticfiles
       - media:/app/media
-    ports: !override
-      - "8000:8000"
+    ports: !override []
 
   db:
     environment:
